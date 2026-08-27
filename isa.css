@@ -1,0 +1,163 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4efff;
+    color: #292044;
+    line-height: 1.6;
+}
+
+.container {
+    width: 90%;
+    max-width: 1000px;
+    margin: auto;
+}
+
+/* CABEÇALHO */
+
+header {
+    background: linear-gradient(135deg, #5b21b6, #7c3aed, #9333ea);
+    color: white;
+    padding: 50px 0;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(91, 33, 182, 0.3);
+}
+
+header h1 {
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 20px;
+    color: #ede9fe;
+}
+
+/* MENU */
+
+nav {
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+nav button {
+    border: 2px solid white;
+    background: transparent;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+nav button:hover {
+    background: white;
+    color: #6d28d9;
+    transform: translateY(-3px);
+}
+
+/* POSTS */
+
+main {
+    padding: 40px 0;
+}
+
+.post {
+    background: white;
+    padding: 30px;
+    margin-bottom: 30px;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(76, 29, 149, 0.12);
+    border-left: 6px solid #7c3aed;
+}
+
+.post h2 {
+    color: #6d28d9;
+    margin: 10px 0 20px;
+    font-size: 28px;
+}
+
+.post p {
+    margin-bottom: 15px;
+    font-size: 17px;
+}
+
+.data {
+    color: #8b5cf6;
+    font-weight: bold;
+}
+
+/* FOTO */
+
+.foto-futebol {
+    display: block;
+    width: 100%;
+    max-width: 650px;
+    max-height: 500px;
+    object-fit: cover;
+    margin: 25px auto;
+    border-radius: 15px;
+    border: 5px solid #8b5cf6;
+    box-shadow: 0 8px 25px rgba(109, 40, 217, 0.25);
+}
+
+/* BOTÕES */
+
+.botao {
+    background: #7c3aed;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.botao:hover {
+    background: #5b21b6;
+    transform: scale(1.05);
+}
+
+/* RODAPÉ */
+
+footer {
+    background: #2e1065;
+    color: #ddd6fe;
+    text-align: center;
+    padding: 25px;
+    margin-top: 20px;
+}
+
+/* CELULAR */
+
+@media (max-width: 600px) {
+
+    header h1 {
+        font-size: 32px;
+    }
+
+    header p {
+        font-size: 17px;
+    }
+
+    .post {
+        padding: 20px;
+    }
+
+    .post h2 {
+        font-size: 23px;
+    }
+
+    nav button {
+        width: 100%;
+    }
+}

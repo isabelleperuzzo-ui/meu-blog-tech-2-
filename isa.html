@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Blog Tech</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="container">
+            <h1>Meu Blog Tech</h1>
+            <p>Vou compartilhar minha vida neste blog</p>
+
+            <nav>
+                <button onclick="irPara('futebol')">⚽ Futebol</button>
+                <button onclick="mostrarMensagem()">💜 Sobre mim</button>
+                <button onclick="irPara('sonhos')">🚀 Meus sonhos</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <article class="post" id="futebol">
+            <span class="data">Meu primeiro post</span>
+            <h2>⚽ Jogar bola e ir atrás dos meus sonhos</h2>
+
+            <p>
+                Uma das coisas que eu mais gosto de fazer é jogar bola.
+                O futebol faz parte da minha vida e é um dos momentos
+                em que eu mais me divirto.
+            </p>
+
+            <p>
+                Também gosto de correr atrás dos meus sonhos e nunca
+                desistir dos meus objetivos. Quero continuar aprendendo,
+                evoluindo e construindo um futuro cada vez melhor.
+            </p>
+
+            <button class="botao" onclick="mostrarMensagem()">
+                💜 Saiba mais
+            </button>
+        </article>
+
+
+        <article class="post" id="sonhos">
+            <span class="data">Meu segundo post</span>
+            <h2>📸 Um momento jogando bola</h2>
+
+            <p>
+                Aqui vou colocar uma foto minha jogando bola!
+            </p>
+
+            <!-- Troque "foto-futebol.jpg" pelo nome da sua foto -->
+            <img 
+                src="foto-futebol.jpg" 
+                alt="Foto jogando futebol"
+                class="foto-futebol"
+            >
+
+            <p>
+                O futebol representa diversão, dedicação e também me
+                ensina a continuar tentando mesmo quando as coisas
+                ficam difíceis.
+            </p>
+        </article>
+
+    </main>
+
+    <footer>
+        <p>💜 Meu Blog Tech — Feito por mim</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
