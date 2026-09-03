@@ -1,79 +1,1222 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Meu Blog Tech</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diário de Isabelle e Nicole</title>
+
+  <style>
+    /* =========================
+       CONFIGURAÇÕES GERAIS
+       ========================= */
+
+    :root {
+      --roxo-fundo: #321052
+;
+      --roxo-escuro: #210735
+;
+      --roxo-card: #4c1d70
+;
+      --lilas: #c9a7ff
+;
+      --lilas-claro: #eadfff
+;
+      --branco: #ffffff
+;
+      --texto-suave: #d9c8ed
+;
+      --rosa: #ff86c8
+;
+      --sombra: 0 10px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at top right, #733ba0
+ 0, transparent 30%),
+        linear-gradient(135deg, var(--roxo-fundo), var(--roxo-escuro));
+      color: var(--branco);
+      font-family: Arial, Helvetica, sans-serif;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    body.tema-claro {
+      --roxo-fundo: #f1e8ff
+;
+      --roxo-escuro: #ffffff
+;
+      --roxo-card: #ffffff
+;
+      --lilas: #7139a4
+;
+      --lilas-claro: #5f317f
+;
+      --branco: #251331
+;
+      --texto-suave: #654d78
+;
+      background: linear-gradient(135deg, #f3eaff
+, #e4d1ff
+);
+      color: var(--branco);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+    }
+
+    .container {
+      width: min(100% - 32px, 1100px);
+      margin: auto;
+    }
+
+    /* =========================
+       CABEÇALHO
+       ========================= */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(33, 7, 53, 0.9);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(201, 167, 255, 0.25);
+    }
+
+    .barra-navegacao {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      color: var(--lilas);
+      font-size: 1.4rem;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+
+    .menu {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .menu a {
+      color: var(--lilas-claro);
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    .menu a:hover {
+      color: var(--rosa);
+    }
+
+    .acoes-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .botao-tema,
+    .botao-menu {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--roxo-card);
+      color: var(--lilas-claro);
+      font-size: 1.1rem;
+    }
+
+    .botao-menu {
+      display: none;
+    }
+
+    /* =========================
+       PÁGINAS INTERNAS
+       ========================= */
+
+    .pagina {
+      display: none;
+      padding: 38px 0 60px;
+      animation: aparecer 0.3s ease;
+    }
+
+    .pagina.ativa {
+      display: block;
+    }
+
+    @keyframes aparecer {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .titulo-secao {
+      margin-bottom: 24px;
+    }
+
+    .titulo-secao h1,
+    .titulo-secao h2 {
+      color: var(--lilas);
+      margin-bottom: 8px;
+    }
+
+    .titulo-secao p {
+      color: var(--texto-suave);
+    }
+
+    /* =========================
+       PERFIL
+       ========================= */
+
+    .perfil {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .avatar-principal,
+    .avatar-pequeno {
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f5b2ff
+, #8e4bd1
+);
+      display: grid;
+      place-items: center;
+      color: white;
+      font-weight: bold;
+      border: 3px solid var(--lilas);
+    }
+
+    .avatar-principal {
+      width: 76px;
+      height: 76px;
+      font-size: 1.3rem;
+    }
+
+    .avatar-pequeno {
+      width: 42px;
+      height: 42px;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .perfil h1 {
+      font-size: 1.4rem;
+    }
+
+    .perfil p {
+      color: var(--texto-suave);
+      margin-top: 5px;
+    }
+
+    /* =========================
+       STORIES
+       ========================= */
+
+    .stories {
+      display: flex;
+      gap: 18px;
+      overflow-x: auto;
+      padding: 6px 0 24px;
+    }
+
+    .story {
+      min-width: 74px;
+      text-align: center;
+      color: var(--texto-suave);
+      font-size: 0.8rem;
+    }
+
+    .story-circulo {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 7px;
+      padding: 3px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--rosa), var(--lilas));
+    }
+
+    .story-circulo span {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--roxo-card);
+      font-size: 1.5rem;
+    }
+
+    /* =========================
+       FEED
+       ========================= */
+
+    .feed {
+      width: min(100%, 620px);
+      margin: auto;
+      display: grid;
+      gap: 24px;
+    }
+
+    .post {
+      overflow: hidden;
+      border: 1px solid rgba(201, 167, 255, 0.25);
+      border-radius: 18px;
+      background: rgba(76, 29, 112, 0.88);
+      box-shadow: var(--sombra);
+    }
+
+    body.tema-claro .post {
+      background: rgba(255, 255, 255, 0.8);
+    }
+
+    .post-cabecalho {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px;
+    }
+
+    .autor-post {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .autor-post strong {
+      display: block;
+    }
+
+    .data-post {
+      display: block;
+      margin-top: 3px;
+      color: var(--texto-suave);
+      font-size: 0.78rem;
+    }
+
+    .botao-opcoes {
+      background: transparent;
+      color: var(--lilas-claro);
+      font-size: 1.3rem;
+    }
+
+    .imagem-post {
+      min-height: 330px;
+      display: flex;
+      align-items: end;
+      padding: 22px;
+      background:
+        linear-gradient(160deg, rgba(255, 255, 255, 0.08), transparent),
+        linear-gradient(135deg, #8a4abd
+, #321052
+ 65%, #160524
+);
+    }
+
+    .imagem-post.futebol {
+      background:
+        linear-gradient(rgba(31, 9, 51, 0.1), rgba(31, 9, 51, 0.5)),
+        linear-gradient(135deg, #9b6fe8
+, #452074
+ 55%, #23103c
+);
+    }
+
+    .imagem-post.amizade {
+      background:
+        linear-gradient(rgba(31, 9, 51, 0.05), rgba(31, 9, 51, 0.55)),
+        linear-gradient(135deg, #ee9bd8
+, #8f57cf
+ 52%, #321052
+);
+    }
+
+    .imagem-post h3 {
+      color: white;
+      font-size: 1.4rem;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    }
+
+    .acoes-post {
+      display: flex;
+      gap: 16px;
+      padding: 14px 15px 7px;
+    }
+
+    .botao-acao {
+      background: transparent;
+      color: var(--lilas-claro);
+      font-size: 1.3rem;
+      transition: transform 0.2s, color 0.2s;
+    }
+
+    .botao-acao:hover {
+      transform: scale(1.12);
+      color: var(--rosa);
+    }
+
+    .botao-curtir.curtido {
+      color: #ff5caa
+;
+    }
+
+    .informacoes-post {
+      padding: 0 15px 18px;
+    }
+
+    .curtidas {
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+
+    .legenda {
+      line-height: 1.5;
+      color: var(--texto-suave);
+    }
+
+    .legenda strong {
+      color: var(--branco);
+    }
+
+    .link-comentarios {
+      display: inline-block;
+      margin-top: 12px;
+      color: var(--lilas);
+      font-size: 0.9rem;
+      font-weight: bold;
+    }
+
+    /* =========================
+       SOBRE NÓS
+       ========================= */
+
+    .cartoes-perfis {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+      margin-bottom: 38px;
+    }
+
+    .cartao-perfil,
+    .cartao-contato,
+    .detalhes-post {
+      padding: 24px;
+      border: 1px solid rgba(201, 167, 255, 0.25);
+      border-radius: 18px;
+      background: rgba(76, 29, 112, 0.82);
+      box-shadow: var(--sombra);
+    }
+
+    body.tema-claro .cartao-perfil,
+    body.tema-claro .cartao-contato,
+    body.tema-claro .detalhes-post {
+      background: rgba(255, 255, 255, 0.8);
+    }
+
+    .foto-perfil {
+      height: 180px;
+      margin-bottom: 18px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      color: white;
+      font-size: 3rem;
+      background: linear-gradient(135deg, #bd8cf3
+, #4b1e6d
+);
+    }
+
+    .cartao-perfil h3 {
+      color: var(--lilas);
+      margin-bottom: 7px;
+    }
+
+    .cartao-perfil p {
+      color: var(--texto-suave);
+      line-height: 1.6;
+    }
+
+    /* =========================
+       DETALHES DO POST
+       ========================= */
+
+    .detalhes-post {
+      width: min(100%, 700px);
+      margin: auto;
+    }
+
+    .botao-voltar {
+      margin-bottom: 22px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: var(--lilas);
+      color: #261036
+;
+      font-weight: bold;
+    }
+
+    .detalhes-post .imagem-post {
+      border-radius: 14px;
+      margin-bottom: 18px;
+    }
+
+    .comentarios {
+      display: grid;
+      gap: 14px;
+      margin: 20px 0;
+    }
+
+    .comentario {
+      padding: 13px;
+      border-radius: 12px;
+      background: rgba(201, 167, 255, 0.13);
+      color: var(--texto-suave);
+    }
+
+    .comentario strong {
+      color: var(--lilas);
+    }
+
+    .formulario-comentario,
+    .formulario-contato {
+      display: grid;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid rgba(201, 167, 255, 0.4);
+      border-radius: 10px;
+      outline: none;
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--branco);
+    }
+
+    body.tema-claro input,
+    body.tema-claro textarea {
+      background: white;
+      color: #251331
+;
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .botao-enviar {
+      padding: 13px;
+      border-radius: 10px;
+      background: var(--rosa);
+      color: #351040
+;
+      font-weight: bold;
+    }
+
+    .mensagem-formulario {
+      color: #a7ffce
+;
+      font-size: 0.9rem;
+    }
+
+    /* =========================
+       RODAPÉ
+       ========================= */
+
+    footer {
+      padding: 25px 0;
+      border-top: 1px solid rgba(201, 167, 255, 0.2);
+      color: var(--texto-suave);
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    /* =========================
+       RESPONSIVIDADE
+       ========================= */
+
+    @media (max-width: 700px) {
+      .botao-menu {
+        display: block;
+      }
+
+      .menu {
+        position: absolute;
+        top: 72px;
+        left: 16px;
+        right: 16px;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 10px;
+        border-radius: 14px;
+        background: var(--roxo-card);
+        box-shadow: var(--sombra);
+      }
+
+      .menu.aberto {
+        display: flex;
+      }
+
+      .menu a {
+        padding: 14px;
+        border-bottom: 1px solid rgba(201, 167, 255, 0.15);
+      }
+
+      .cartoes-perfis {
+        grid-template-columns: 1fr;
+      }
+
+      .imagem-post {
+        min-height: 270px;
+      }
+
+      .logo {
+        font-size: 1.1rem;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-    <header>
-        <div class="container">
-            <h1>Meu Blog Tech</h1>
-            <p>Vou compartilhar minha vida neste blog</p>
+  <!-- =========================
+       CABEÇALHO
+       ========================= -->
 
-            <nav>
-                <button onclick="irPara('futebol')">⚽ Futebol</button>
-                <button onclick="mostrarMensagem()">💜 Sobre mim</button>
-                <button onclick="irPara('sonhos')">🚀 Meus sonhos</button>
-            </nav>
+  <header>
+    <div class="container barra-navegacao">
+      <a href="#inicio" class="logo">Isabelle & Nicole</a>
+
+      <nav class="menu" id="menu">
+        <a href="#inicio">Início</a>
+        <a href="#sobre">Sobre nós</a>
+        <a href="#historias">Histórias</a>
+        <a href="#contato">Contato</a>
+      </nav>
+
+      <div class="acoes-header">
+        <button class="botao-tema" id="botaoTema" aria-label="Alternar tema">
+          ☾
+        </button>
+
+        <button class="botao-menu" id="botaoMenu" aria-label="Abrir menu">
+          ☰
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- =========================
+         PÁGINA INICIAL
+         ========================= -->
+
+    <section class="pagina ativa" id="pagina-inicio">
+      <div class="container">
+
+        <div class="perfil">
+          <div class="avatar-principal">I N</div>
+
+          <div>
+            <h1>Nosso cantinho</h1>
+            <p>Isabelle e Nicole • 15 anos • Amantes de jogar bola</p>
+          </div>
         </div>
-    </header>
 
-    <main class="container">
+        <div class="stories">
+          <div class="story">
+            <div class="story-circulo"><span>⚽</span></div>
+            Futebol
+          </div>
 
-        <article class="post" id="futebol">
-            <span class="data">Meu primeiro post</span>
-            <h2>⚽ Jogar bola e ir atrás dos meus sonhos</h2>
+          <div class="story">
+            <div class="story-circulo"><span>💜</span></div>
+            Amizade
+          </div>
 
+          <div class="story">
+            <div class="story-circulo"><span>📸</span></div>
+            Momentos
+          </div>
+
+          <div class="story">
+            <div class="story-circulo"><span>✨</span></div>
+            Memórias
+          </div>
+        </div>
+
+        <div class="feed" id="feed">
+          <!-- Os posts são carregados pelo JavaScript -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================
+         PÁGINA SOBRE NÓS
+         ========================= -->
+
+    <section class="pagina" id="pagina-sobre">
+      <div class="container">
+        <div class="titulo-secao">
+          <h2>Sobre nós</h2>
+          <p>Um pouco sobre Isabelle e Nicole.</p>
+        </div>
+
+        <div class="cartoes-perfis">
+          <article class="cartao-perfil">
+            <!-- Troque o emoji por uma foto, se quiser -->
+            <div class="foto-perfil">👩🏻</div>
+            <h3>Isabelle</h3>
             <p>
-                Uma das coisas que eu mais gosto de fazer é jogar bola.
-                O futebol faz parte da minha vida e é um dos momentos
-                em que eu mais me divirto.
+              Tenho 15 anos e gosto de compartilhar momentos especiais,
+              conversar e jogar bola com a minha amiga.
             </p>
+          </article>
 
+          <article class="cartao-perfil">
+            <!-- Troque o emoji por uma foto, se quiser -->
+            <div class="foto-perfil">👩🏽</div>
+            <h3>Nicole</h3>
             <p>
-                Também gosto de correr atrás dos meus sonhos e nunca
-                desistir dos meus objetivos. Quero continuar aprendendo,
-                evoluindo e construindo um futuro cada vez melhor.
+              Tenho 15 anos e gosto de viver novas aventuras, guardar
+              lembranças e jogar bola com a Isabelle.
             </p>
+          </article>
+        </div>
+      </div>
+    </section>
 
-            <button class="botao" onclick="mostrarMensagem()">
-                💜 Saiba mais
-            </button>
+    <!-- =========================
+         PÁGINA DE HISTÓRIAS
+         ========================= -->
+
+    <section class="pagina" id="pagina-historias">
+      <div class="container">
+        <div class="titulo-secao">
+          <h2>Nossas histórias</h2>
+          <p>Momentos de amizade, diversão e futebol.</p>
+        </div>
+
+        <div class="feed" id="feedHistorias">
+          <!-- Os mesmos posts aparecem aqui pelo JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         PÁGINA DE DETALHES
+         ========================= -->
+
+    <section class="pagina" id="pagina-detalhes">
+      <div class="container">
+        <article class="detalhes-post" id="detalhesPost">
+          <!-- Conteúdo carregado pelo JavaScript -->
         </article>
+      </div>
+    </section>
 
+    <!-- =========================
+         PÁGINA DE CONTATO
+         ========================= -->
 
-        <article class="post" id="sonhos">
-            <span class="data">Meu segundo post</span>
-            <h2>📸 Um momento jogando bola</h2>
+    <section class="pagina" id="pagina-contato">
+      <div class="container">
+        <div class="titulo-secao">
+          <h2>Fale com a gente</h2>
+          <p>Envie uma mensagem para Isabelle e Nicole.</p>
+        </div>
 
-            <p>
-                Aqui vou colocar uma foto minha jogando bola!
-            </p>
-
-            <!-- Troque "https://www.instagram.com/p/DPAEzTbCQOW/" pelo nome da sua foto -->
-            <img 
-                src="foto-futebol.jpg" 
-                alt="Foto jogando futebol"
-                class="foto-futebol"
+        <div class="cartao-contato">
+          <form class="formulario-contato" id="formularioContato">
+            <input
+              type="text"
+              id="nomeContato"
+              placeholder="Seu nome"
+              required
             >
 
-            <p>
-                O futebol representa diversão, dedicação e também me
-                ensina a continuar tentando mesmo quando as coisas
-                ficam difíceis.
+            <input
+              type="email"
+              id="emailContato"
+              placeholder="Seu e-mail"
+              required
+            >
+
+            <textarea
+              id="mensagemContato"
+              placeholder="Escreva sua mensagem"
+              required
+            ></textarea>
+
+            <button class="botao-enviar" type="submit">
+              Enviar mensagem
+            </button>
+
+            <p class="mensagem-formulario" id="mensagemContatoStatus"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      Feito com carinho por Isabelle e Nicole 💜
+    </div>
+  </footer>
+
+  <script>
+    /* =========================
+       DADOS DOS POSTS
+       Edite títulos, datas,
+       legendas e comentários aqui.
+       ========================= */
+
+    const posts = [
+      {
+        id: 1,
+        autora: "Isabelle",
+        iniciais: "I",
+        data: "Hoje",
+        titulo: "Um dia de futebol",
+        tipoImagem: "futebol",
+        texto:
+          "Hoje foi dia de jogar bola, se divertir e aproveitar o momento juntas ⚽💜",
+        curtidas: 24,
+        curtido: false,
+        comentarios: [
+          {
+            autor: "Nicole",
+            texto: "Foi muito divertido jogar com você!"
+          },
+          {
+            autor: "Isabelle",
+            texto: "Precisamos repetir esse dia."
+          }
+        ]
+      },
+      {
+        id: 2,
+        autora: "Nicole",
+        iniciais: "N",
+        data: "Ontem",
+        titulo: "Amizade que combina",
+        tipoImagem: "amizade",
+        texto:
+          "Algumas amizades deixam os dias mais leves e cheios de boas lembranças 💜",
+        curtidas: 37,
+        curtido: false,
+        comentarios: [
+          {
+            autor: "Isabelle",
+            texto: "Nossa amizade é muito especial!"
+          }
+        ]
+      },
+      {
+        id: 3,
+        autora: "Isabelle e Nicole",
+        iniciais: "I N",
+        data: "Esta semana",
+        titulo: "Memórias para guardar",
+        tipoImagem: "",
+        texto:
+          "Cada conversa, cada risada e cada partida de futebol vira uma nova história para contar ✨",
+        curtidas: 52,
+        curtido: false,
+        comentarios: [
+          {
+            autor: "Nicole",
+            texto: "Que venham muitos outros momentos!"
+          },
+          {
+            autor: "Isabelle",
+            texto: "Sempre juntas."
+          }
+        ]
+      }
+    ];
+
+    /* =========================
+       ELEMENTOS DO SITE
+       ========================= */
+
+    const feed = document.getElementById("feed");
+    const feedHistorias = document.getElementById("feedHistorias");
+    const detalhesPost = document.getElementById("detalhesPost");
+    const menu = document.getElementById("menu");
+    const botaoMenu = document.getElementById("botaoMenu");
+    const botaoTema = document.getElementById("botaoTema");
+
+    /* =========================
+       CRIAÇÃO DOS POSTS
+       ========================= */
+
+    function criarPost(post) {
+      const classeCurtido = post.curtido ? "curtido" : "";
+      const coracao = post.curtido ? "♥" : "♡";
+
+      return `
+        <article class="post" data-id="${post.id}">
+          <div class="post-cabecalho">
+            <div class="autor-post">
+              <div class="avatar-pequeno">${post.iniciais}</div>
+
+              <div>
+                <strong>${post.autora}</strong>
+                <span class="data-post">${post.data}</span>
+              </div>
+            </div>
+
+            <button class="botao-opcoes" aria-label="Mais opções">
+              ⋯
+            </button>
+          </div>
+
+          <div
+            class="imagem-post ${post.tipoImagem}"
+            onclick="abrirDetalhes(${post.id})"
+            role="button"
+            tabindex="0"
+            aria-label="Abrir publicação"
+          >
+            <h3>${post.titulo}</h3>
+          </div>
+
+          <div class="acoes-post">
+            <button
+              class="botao-acao botao-curtir ${classeCurtido}"
+              onclick="alternarCurtida(${post.id})"
+              aria-label="Curtir publicação"
+            >
+              ${coracao}
+            </button>
+
+            <button
+              class="botao-acao"
+              onclick="abrirDetalhes(${post.id})"
+              aria-label="Abrir comentários"
+            >
+              ♡
+            </button>
+
+            <button
+              class="botao-acao"
+              onclick="abrirDetalhes(${post.id})"
+              aria-label="Compartilhar publicação"
+            >
+              ↗
+            </button>
+          </div>
+
+          <div class="informacoes-post">
+            <p class="curtidas">
+              ${post.curtidas} curtidas
             </p>
+
+            <p class="legenda">
+              <strong>${post.autora}</strong>
+              ${post.texto}
+            </p>
+
+            <a
+              class="link-comentarios"
+              href="#post-${post.id}"
+              onclick="abrirDetalhes(${post.id})"
+            >
+              Ver comentários
+            </a>
+          </div>
         </article>
+      `;
+    }
 
-    </main>
+    function renderizarPosts() {
+      const conteudo = posts.map(criarPost).join("");
 
-    <footer>
-        <p>💜 Meu Blog Tech — Feito por mim</p>
-    </footer>
+      feed.innerHTML = conteudo;
+      feedHistorias.innerHTML = conteudo;
+    }
 
-    <script src="script.js"></script>
+    /* =========================
+       CURTIDAS
+       ========================= */
+
+    function alternarCurtida(id) {
+      const post = posts.find(item => item.id === id);
+
+      if (!post) return;
+
+      post.curtido = !post.curtido;
+      post.curtidas += post.curtido ? 1 : -1;
+
+      renderizarPosts();
+
+      if (location.hash === `#post-${id}`) {
+        mostrarDetalhes(post);
+      }
+    }
+
+    /* =========================
+       DETALHES E COMENTÁRIOS
+       ========================= */
+
+    function abrirDetalhes(id) {
+      const post = posts.find(item => item.id === id);
+
+      if (!post) return;
+
+      location.hash = `post-${id}`;
+      mostrarDetalhes(post);
+      fecharMenu();
+    }
+
+    function mostrarDetalhes(post) {
+      const comentarios = post.comentarios.length
+        ? post.comentarios.map(comentario => `
+            <div class="comentario">
+              <strong>${comentario.autor}:</strong>
+              ${comentario.texto}
+            </div>
+          `).join("")
+        : "<p>Nenhum comentário ainda.</p>";
+
+      detalhesPost.innerHTML = `
+        <button class="botao-voltar" onclick="voltarFeed()">
+          ← Voltar ao feed
+        </button>
+
+        <div class="post-cabecalho">
+          <div class="autor-post">
+            <div class="avatar-pequeno">${post.iniciais}</div>
+
+            <div>
+              <strong>${post.autora}</strong>
+              <span class="data-post">${post.data}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="imagem-post ${post.tipoImagem}">
+          <h3>${post.titulo}</h3>
+        </div>
+
+        <div class="acoes-post">
+          <button
+            class="botao-acao botao-curtir ${post.curtido ? "curtido" : ""}"
+            onclick="alternarCurtida(${post.id})"
+          >
+            ${post.curtido ? "♥" : "♡"}
+          </button>
+
+          <span class="curtidas">${post.curtidas} curtidas</span>
+        </div>
+
+        <p class="legenda">
+          <strong>${post.autora}</strong>
+          ${post.texto}
+        </p>
+
+        <div class="comentarios">
+          <h3>Comentários</h3>
+          ${comentarios}
+        </div>
+
+        <form
+          class="formulario-comentario"
+          onsubmit="publicarComentario(event, ${post.id})"
+        >
+          <input
+            type="text"
+            id="novoComentario"
+            placeholder="Escreva um comentário..."
+            required
+          >
+
+          <button class="botao-enviar" type="submit">
+            Publicar comentário
+          </button>
+
+          <p class="mensagem-formulario" id="statusComentario"></p>
+        </form>
+      `;
+
+      mostrarPagina("detalhes");
+    }
+
+    function publicarComentario(event, id) {
+      event.preventDefault();
+
+      const campo = document.getElementById("novoComentario");
+      const mensagem = document.getElementById("statusComentario");
+      const texto = campo.value.trim();
+
+      if (!texto) return;
+
+      const post = posts.find(item => item.id === id);
+
+      post.comentarios.push({
+        autor: "Você",
+        texto: texto
+      });
+
+      campo.value = "";
+      mensagem.textContent = "Comentário publicado com sucesso!";
+
+      mostrarDetalhes(post);
+    }
+
+    function voltarFeed() {
+      location.hash = "inicio";
+      mostrarPagina("inicio");
+    }
+
+    /* =========================
+       NAVEGAÇÃO POR HASH
+       ========================= */
+
+    function mostrarPagina(nomePagina) {
+      document.querySelectorAll(".pagina").forEach(pagina => {
+        pagina.classList.remove("ativa");
+      });
+
+      const pagina = document.getElementById(`pagina-${nomePagina}`);
+
+      if (pagina) {
+        pagina.classList.add("ativa");
+      }
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+    }
+
+    function navegarPeloHash() {
+      const hash = location.hash.replace("#", "");
+
+      if (hash.startsWith("post-")) {
+        const id = Number(hash.replace("post-", ""));
+        const post = posts.find(item => item.id === id);
+
+        if (post) {
+          mostrarDetalhes(post);
+          return;
+        }
+      }
+
+      if (hash === "sobre") {
+        mostrarPagina("sobre");
+      } else if (hash === "historias") {
+        mostrarPagina("historias");
+      } else if (hash === "contato") {
+        mostrarPagina("contato");
+      } else {
+        mostrarPagina("inicio");
+      }
+    }
+
+    /* =========================
+       MENU MOBILE
+       ========================= */
+
+    botaoMenu.addEventListener("click", () => {
+      menu.classList.toggle("aberto");
+    });
+
+    function fecharMenu() {
+      menu.classList.remove("aberto");
+    }
+
+    document.querySelectorAll(".menu a").forEach(link => {
+      link.addEventListener("click", fecharMenu);
+    });
+
+    /* =========================
+       TEMA CLARO E ESCURO
+       ========================= */
+
+    botaoTema.addEventListener("click", () => {
+      document.body.classList.toggle("tema-claro");
+
+      const temaClaro = document.body.classList.contains("tema-claro");
+
+      botaoTema.textContent = temaClaro ? "☀" : "☾";
+    });
+
+    /* =========================
+       FORMULÁRIO DE CONTATO
+       ========================= */
+
+    document
+      .getElementById("formularioContato")
+      .addEventListener("submit", event => {
+        event.preventDefault();
+
+        const nome = document.getElementById("nomeContato").value.trim();
+        const status = document.getElementById("mensagemContatoStatus");
+
+        if (nome.length < 2) {
+          status.textContent = "Digite um nome válido.";
+          return;
+        }
+
+        status.textContent =
+          "Mensagem enviada! Obrigada por entrar em contato 💜";
+
+        event.target.reset();
+      });
+
+    /* =========================
+       INICIALIZAÇÃO
+       ========================= */
+
+    renderizarPosts();
+    navegarPeloHash();
+
+    window.addEventListener("hashchange", navegarPeloHash);
+  </script>
+
 </body>
 </html>
